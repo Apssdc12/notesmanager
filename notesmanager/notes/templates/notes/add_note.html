@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Note - ColourNote</title>
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+    <style>
+        body {
+            background: #f3f0ff;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        .form-box {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #d8d0ee;
+        }
+        h1 { color: #7048e8; }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        input[type="checkbox"] {
+            width: auto;
+        }
+        button {
+            background: #7048e8;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .back {
+            color: #7048e8;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h1>{% if note %}Edit Note{% else %}Create New Note{% endif %}</h1>
+        <p>Write your thoughts and save your notes!</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Save Note</button>
+            <a class="back" href="{% url 'home' %}">Back Home</a>
+        </form>
+    </div>
+</body>
+</html>

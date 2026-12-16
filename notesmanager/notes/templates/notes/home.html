@@ -1,0 +1,124 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notes Manager</title>
+
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">📝 Notes Manager</div>
+
+    <div class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="#recent">📒 My Notes</a>
+        <a href="{% url 'add_note' %}">＋ Create Note</a>
+        <a href="{% url 'favourites' %}">⭐ Favorites</a>
+        <a href="{% url 'trash' %}">🗑 Deleted</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h1>Organize Your Notes Easily ✨</h1>
+
+    <p>Create, manage and access your notes anytime, anywhere.</p>
+
+    <form method="GET" action="/">
+        <input
+            type="text"
+            name="search"
+            placeholder="🔍 Search your notes..."
+            value="{{ search|default:'' }}"
+        >
+    </form>
+
+</section>
+
+<section class="features">
+
+    <a href="{% url 'add_note' %}" class="feature-card purple">
+        <span>➕</span>
+        <h2>Create Note</h2>
+        <p>Add a new note</p>
+    </a>
+
+    <a href="#recent" class="feature-card blue">
+        <span>📂</span>
+        <h2>My Notes</h2>
+        <p>View all notes</p>
+    </a>
+
+    <a href="{% url 'favourites' %}" class="feature-card green">
+        <span>⭐</span>
+        <h2>Favorites</h2>
+        <p>Your important notes</p>
+    </a>
+
+    <a href="{% url 'trash' %}" class="feature-card pink">
+        <span>🗑️</span>
+        <h2>Deleted</h2>
+        <p>Restore or remove</p>
+    </a>
+
+</section>
+
+<section class="notes-section" id="recent">
+
+    <h2>📌 Recent Notes</h2>
+
+    <div class="notes-grid">
+
+        {% for note in notes %}
+
+        <div class="note-card">
+
+            <h3>📌 {{ note.title }}</h3>
+
+            <p>{{ note.content|truncatewords:15 }}</p>
+
+            <small>
+                {{ note.created_at|date:"M d, Y" }}
+            </small>
+
+            <div class="note-actions">
+
+                <a href="{% url 'edit_note' note.id %}" class="edit-btn">
+                    ✏️ Edit
+                </a>
+
+                <a href="{% url 'delete_note' note.id %}" class="delete-btn">
+                    🗑️ Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+            <h2>💜 No Notes Yet!</h2>
+            <p>Create your first beautiful note.</p>
+            <a href="{% url 'add_note' %}">＋ Create Note</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>💜 Notes Manager | Keep Your Ideas Safe</p>
+</footer>
+
+</body>
+</html>
